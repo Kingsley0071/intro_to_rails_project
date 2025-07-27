@@ -1,0 +1,37 @@
+<p style="color: green"><%= notice %></p>
+
+<h1><%= @city.name %>, <%= @city.country %></h1>
+<p><strong>Latitude:</strong> <%= @city.latitude %></p>
+<p><strong>Longitude:</strong> <%= @city.longitude %></p>
+
+<hr>
+
+<h2>City Location Map</h2>
+<% map_url = "https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/pin-s+ff0000(#{@city.longitude},#{@city.latitude})/#{@city.longitude},#{@city.latitude},10/600x300?access_token=#{ENV['MAPBOX_API_KEY']}" %>
+<img src="<%= map_url %>" alt="Map of <%= @city.name %>" style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+<hr>
+
+<h2>Weather Report History</h2>
+<% if @city.weather_reports.any? %>
+  <% @city.weather_reports.order(reported_at: :desc).each do |report| %>
+    <div style="background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+      <p><strong>Reported: <%= report.reported_at.strftime("%b %d, %Y %H:%M") %></strong></p>
+      <p>🌡️ Temperature: <%= report.temperature %>°C</p>
+      <p>💧 Humidity: <%= report.humidity %>%</p>
+      <p>💨 Wind Speed: <%= report.wind_speed %> km/h</p>
+      <p>🌤️ Conditions: <%= report.weather_main %> – <%= report.weather_description %></p>
+      <%= link_to "View full report", weather_report_path(report), style: "font-size: 0.9em;" %>
+    </div>
+  <% end %>
+<% else %>
+  <p>This city doesn't have any weather reports yet.</p>
+<% end %>
+
+<hr>
+
+<div>
+  <%= link_to "Edit this city", edit_city_path(@city) %> |
+  <%= link_to "Back to cities", cities_path %> |
+  <%= button_to "Destroy this city", @city, method: :delete, data: { confirm: "Are you sure?" } %>
+</div>
