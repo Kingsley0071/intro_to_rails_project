@@ -1,0 +1,14 @@
+body {
+  font-family: sans-serif;
+  background: #fdfdfd;
+  margin: 20px;
+}
+
+h1, h2 {
+  color: #333;
+}
+
+a {
+  color: #007BFF;
+  text-decoration: none;
+}

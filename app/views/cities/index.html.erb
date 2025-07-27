@@ -1,0 +1,38 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Cities" %>
+
+<h1>All Cities</h1>
+
+<%= form_with url: cities_path, method: :get, local: true, class: "search-form" do |f| %>
+  <div class="search-container">
+    <%= label_tag :search, "Search by city name:" %>
+    <%= text_field_tag :search, params[:search], placeholder: "Enter city name..." %>
+    <%= submit_tag "Search", class: "search-button" %>
+    <%= link_to "Clear", cities_path, class: "clear-button" if params[:search].present? %>
+  </div>
+<% end %>
+
+<div id="cities">
+  <% @cities.each do |city| %>
+    <%= render city %>
+    <p>
+      <%= link_to city.name, city_path(city) %>
+      
+      <% if current_user && current_user.bookmarked_cities.include?(city) %>
+        <%= button_to "Remove Bookmark", 
+            bookmark_path(id: city.bookmarks.find_by(user_id: current_user.id)), 
+            method: :delete, 
+            class: "bookmark-button" %>
+      <% else %>
+        <%= button_to "Bookmark", 
+            bookmarks_path(city_id: city.id), 
+            method: :post, 
+            class: "bookmark-button" %>
+      <% end %>
+    </p>
+  <% end %>
+</div>
+<%= paginate @cities %>
+
+<%= link_to "New city", new_city_path %>

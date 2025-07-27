@@ -1,0 +1,10 @@
+<h1>Weather Report for <%= @weather_report.city.name %></h1>
+
+<p><strong>Reported at:</strong> <%= @weather_report.reported_at.strftime("%b %d, %Y %H:%M") %></p>
+<p><strong>Temperature:</strong> <%= @weather_report.temperature %>°C</p>
+<p><strong>Humidity:</strong> <%= @weather_report.humidity %>%</p>
+<p><strong>Wind Speed:</strong> <%= @weather_report.wind_speed %> km/h</p>
+<p><strong>Main:</strong> <%= @weather_report.weather_main %></p>
+<p><strong>Description:</strong> <%= @weather_report.weather_description %></p>
+
+<%= link_to "Back to City", city_path(@weather_report.city) %>

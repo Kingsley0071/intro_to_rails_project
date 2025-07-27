@@ -1,0 +1,24 @@
+<h1>Pages#about</h1>
+<h1>About This Project</h1>
+
+<p>
+  This Rails application uses data from the <strong>OpenWeatherMap API</strong> and the <strong>Faker</strong> gem to create a dynamic weather tracking platform.
+</p>
+
+<ul>
+  <li><strong>City & Weather Data:</strong> Pulled from OpenWeatherMap or generated using Faker</li>
+  <li><strong>Users:</strong> Created using Faker</li>
+  <li><strong>Bookmarks:</strong> Represent many-to-many relationships between users and cities</li>
+  <li><strong>Total Records Seeded:</strong> Approximately 492 rows across all tables</li>
+</ul>
+
+<p>
+  The data is stored in a relational database with ActiveRecord models and includes one-to-many and many-to-many associations.
+</p>
+
+<h3>ERD Diagram:</h3>
+<%= image_tag "erd.png", alt: "ERD Diagram", style: "max-width:100%;" %>
+
+<p>
+  Created by Kingsley Ogueri for the Rails Intro Project
+</p>

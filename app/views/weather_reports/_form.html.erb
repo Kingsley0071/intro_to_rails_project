@@ -1,0 +1,52 @@
+<%= form_with(model: weather_report) do |form| %>
+  <% if weather_report.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(weather_report.errors.count, "error") %> prohibited this weather_report from being saved:</h2>
+
+      <ul>
+        <% weather_report.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :city_id, style: "display: block" %>
+    <%= form.text_field :city_id %>
+  </div>
+
+  <div>
+    <%= form.label :reported_at, style: "display: block" %>
+    <%= form.datetime_field :reported_at %>
+  </div>
+
+  <div>
+    <%= form.label :temperature, style: "display: block" %>
+    <%= form.text_field :temperature %>
+  </div>
+
+  <div>
+    <%= form.label :humidity, style: "display: block" %>
+    <%= form.number_field :humidity %>
+  </div>
+
+  <div>
+    <%= form.label :wind_speed, style: "display: block" %>
+    <%= form.text_field :wind_speed %>
+  </div>
+
+  <div>
+    <%= form.label :weather_main, style: "display: block" %>
+    <%= form.text_field :weather_main %>
+  </div>
+
+  <div>
+    <%= form.label :weather_description, style: "display: block" %>
+    <%= form.text_field :weather_description %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
